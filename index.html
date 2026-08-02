@@ -83,9 +83,9 @@
 <!-- data.js builds the LCP element, but the browser wouldn't discover it until deep in the
      body. Preloading starts the fetch at parse-start so it isn't a serial round trip. -->
 <link rel="preload" href="data.js" as="script" />
-<!-- Fraunces renders the hero h1 — the LCP element — so it is self-hosted and preloaded.
-     From our own origin it needs no extra DNS/TLS, and it can be cached immutably. -->
-<link rel="preload" href="public/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+<!-- Fraunces is self-hosted (no third-party DNS/TLS for the LCP element's font) but NOT
+     preloaded: at 68KB it competed for bandwidth on a slow link and pushed FCP out, and
+     font-display:swap means first paint never waits on it anyway. -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Non-blocking: the font CSS was the only render-blocking resource and cost ~3s of FCP
