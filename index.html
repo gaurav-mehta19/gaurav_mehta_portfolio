@@ -88,9 +88,9 @@
 <!-- Non-blocking: the font CSS was the only render-blocking resource and cost ~3s of FCP
      on a throttled connection. Fallback stacks are metric-matched below, so first paint is
      immediate and the swap is near-invisible. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all';this.onload=null" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all';this.onload=null" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,WONK@9..144,300..600,0..1&family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" /></noscript>
 <style>
 /* Measured: Iowan/Georgia set ~24% wider than Fraunces at the same size, so the hero
    wrapped to an extra line and collapsed when the webfont arrived (CLS 0.16 on mobile).
