@@ -1169,9 +1169,12 @@ $$('a[href^="#"]').forEach(function(a){
 })();
 </script>
 
-<!-- Vercel Speed Insights. The npm package + <SpeedInsights/> component is the Next.js
-     path; this static build uses the script Vercel serves at a reserved route instead.
-     Expect a 404 for this file locally — it only exists on Vercel deployments. -->
+<!-- Vercel Speed Insights. Initialize the queue for tracking before the script loads.
+     The defer script will be served by Vercel at /_vercel/speed-insights/script.js
+     when Speed Insights is enabled in the Vercel dashboard. -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>

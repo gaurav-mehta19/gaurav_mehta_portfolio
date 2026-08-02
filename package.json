@@ -1,0 +1,28 @@
+{
+  "name": "gaurav-mehta-portfolio",
+  "version": "1.0.0",
+  "description": "Backend-focused software engineer portfolio website",
+  "main": "data.js",
+  "scripts": {
+    "test": "echo \"No tests configured\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gaurav-mehta19/gaurav_mehta_portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "gaurav-mehta",
+    "software-engineer"
+  ],
+  "author": "Gaurav Mehta",
+  "license": "ISC",
+  "types": "./data.d.ts",
+  "bugs": {
+    "url": "https://github.com/gaurav-mehta19/gaurav_mehta_portfolio/issues"
+  },
+  "homepage": "https://github.com/gaurav-mehta19/gaurav_mehta_portfolio#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
