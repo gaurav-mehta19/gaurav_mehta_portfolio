@@ -80,6 +80,9 @@
   ]
 }
 </script>
+<!-- data.js builds the LCP element, but the browser wouldn't discover it until deep in the
+     body. Preloading starts the fetch at parse-start so it isn't a serial round trip. -->
+<link rel="preload" href="data.js" as="script" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Non-blocking: the font CSS was the only render-blocking resource and cost ~3s of FCP
@@ -308,8 +311,11 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .hero h1{font-family:var(--f-display);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;font-weight:300;
   font-size:var(--t-hero);line-height:.92;letter-spacing:-.035em;margin:clamp(.7rem,1.7vh,1.6rem) 0 0;color:var(--ink);text-wrap:balance}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+/* These glyphs are the LCP element. While they sit at translateY(105%) inside an
+   overflow:hidden box they are invisible, so every ms of delay + duration is charged
+   straight to LCP. Kept the rise, cut the window it stays hidden. */
 .hero h1 .w>span{display:inline-block;transform:translateY(105%);
-  animation:clip-up var(--d-enter) var(--e-out) forwards;animation-delay:var(--wd,300ms);
+  animation:clip-up 300ms var(--e-out) forwards;animation-delay:var(--wd,0ms);
   text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
               calc(var(--dx) * 1px) calc(var(--dy) * 1px) 1px rgba(26,26,26,.17)}
 @keyframes clip-up{to{transform:none}}
@@ -783,7 +789,7 @@ var ICON = {
   if(h && D.headline){
     h.innerHTML = D.headline.split(/\s+/).map(function(w, i){
       var acc = /^\*.*\*$/.test(w);
-      return '<span class="w"><span style="--wd:' + (300 + i*70) + 'ms"' +
+      return '<span class="w"><span style="--wd:' + (i*28) + 'ms"' +
         (acc ? ' class="sig-word"' : '') + '>' + esc(w.replace(/\*/g,"")) + '</span></span>';
     }).join(" ");
   }
@@ -808,8 +814,11 @@ var scrollJobs = [];
   }, {passive:true});
 })();
 
-/* ══ THE LAMP ══════════════════════════════════════════════ */
-(function(){
+/* ══ THE LAMP ══════════════════════════════════════════════
+   Deferred past the first paint: this block measures every .lit element, which forces
+   layout, and the hero h1 is the LCP element. Nothing here is needed to render the page —
+   all the custom properties it writes already have defaults in :root. */
+function startLamp(){
   var lits = $$(".lit").map(function(el){return {el:el,r:el.getBoundingClientRect()}});
   function measure(){ lits.forEach(function(o){o.r = o.el.getBoundingClientRect()}) }
   if(RM){
@@ -877,7 +886,9 @@ var scrollJobs = [];
     }
     requestAnimationFrame(frame);
   })(performance.now());
-})();
+}
+/* double rAF = after the first frame has been painted */
+requestAnimationFrame(function(){ requestAnimationFrame(startLamp) });
 
 /* ══ ONE REVEAL OBSERVER ═══════════════════════════════════ */
 var reveal = new IntersectionObserver(function(entries){
@@ -1169,9 +1180,11 @@ $$('a[href^="#"]').forEach(function(a){
 })();
 </script>
 
-<!-- Vercel Speed Insights. The npm package + <SpeedInsights/> component is the Next.js
-     path; this static build uses the script Vercel serves at a reserved route instead.
-     Expect a 404 for this file locally — it only exists on Vercel deployments. -->
+<!-- Vercel Speed Insights + Web Analytics. The npm packages and <SpeedInsights/> /
+     <Analytics/> components are the Next.js path; this static build uses the scripts
+     Vercel serves at reserved routes instead. Both 404 locally — they only exist on
+     Vercel deployments. Deferred so neither touches the critical path. -->
 <script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
