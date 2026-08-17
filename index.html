@@ -255,7 +255,7 @@ p{margin:0}
 
 /* identity: the name is the whole signature — nothing sits under it */
 .ident{min-width:0}
-.wordmark{display:inline-block;font-family:var(--f-display);font-variation-settings:"opsz" 24,"SOFT" 0,"WONK" 0;
+.wordmark{display:inline-block;font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 0;
   font-weight:600;font-size:clamp(1.34rem,1.55vw,1.62rem);letter-spacing:-.004em;color:var(--ink);
   position:relative;padding-bottom:3px;line-height:1.2}
 .wordmark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);
@@ -290,14 +290,25 @@ p{margin:0}
 .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:var(--t-micro);
   font-weight:400;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
 .eyebrow::before{content:"";width:24px;height:1px;background:currentColor;flex:none}
-.display{font-family:var(--f-display);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;
+/* Fraunces' opsz axis is a real optical size: at 144 (the display cut) the thin strokes are
+   hairlines tuned for 100px+. Every display element here is sized with clamp(), so on a phone
+   they land at 24–54px — where those hairlines fall under one device pixel and vanish. The
+   crossbar of "e" disappears first, so "e" reads as "c" ("Corrcctncss", "mchta@…"), then the
+   thin arcs of a/s/g/o. Measured on the shipped woff2 at DPR 3: at opsz 144 the "e" crossbar
+   renders zero ink below ~80px at weight 300 and below ~55px at weight 400.
+   font-optical-sizing:auto ties opsz to each element's *used* font-size, so the display cut
+   still renders at hero sizes and the sturdier text cut takes over as clamp() scales down —
+   which is exactly what the axis is for, and needs no per-breakpoint tuning.
+   "SOFT" is dropped from every declaration below: the self-hosted subset carries only
+   opsz/wght/WONK, so setting an axis the font does not have was a no-op. */
+.display{font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;
   color:var(--ink);text-wrap:balance;
   text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
               calc(var(--dx) * 1px) calc(var(--dy) * 1px) 1px rgba(26,26,26,.17)}
 h2.display{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025em;font-weight:400}
-/* company names — t-h3 sits at 21–28px, so opsz 144 hairlines collapse. Low opsz + heavier weight. */
-h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-weight:500;
-  font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 1}
+/* company names — t-h3 sits at 21–28px; the heavier weight stays, but opsz is no longer
+   hand-pinned to 36: optical sizing now lands it there on its own. */
+h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-weight:500}
 .lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--ink-soft);max-width:48ch;text-wrap:pretty}
 .body{font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-soft);max-width:62ch;text-wrap:pretty}
 .mono{font-family:var(--f-mono);font-size:var(--t-micro);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
@@ -321,8 +332,18 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .hero-copy{grid-column:1 / span 9}
 .boot{opacity:0;animation:boot-in var(--d-enter) var(--e-out) forwards}
 @keyframes boot-in{to{opacity:1;transform:none}}
-.hero h1{font-family:var(--f-display);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;font-weight:300;
+.hero h1{font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:300;
   font-size:var(--t-hero);line-height:.92;letter-spacing:-.035em;margin:clamp(.7rem,1.7vh,1.6rem) 0 0;color:var(--ink);text-wrap:balance}
+/* The hero is the only display element that outgrows the safe ceiling. Optical sizing asks for
+   opsz = the used size, so at 7.4rem it requests ~112 — and a hairline that fine needs roughly
+   two device pixels to survive. Measured ceilings for the "e" crossbar at hero weight 300:
+   1x tops out at ~64–84 across the clamp range, 2x at 83–144. So auto is already correct at 2x+
+   and correct at 1x up to 80px; only a 1x screen showing a hero *above* 80px asks for more
+   resolution than it has, and renders "cvcrything rctrics". That is exactly this query: 1x, and
+   wide and tall enough that min(8.4vw,12.4vh) clears 80px. Cap it to the finest cut 1x can draw. */
+@media (max-resolution:1.9dppx) and (min-width:952px) and (min-height:645px){
+  .hero h1{font-variation-settings:"opsz" 80,"WONK" 1}
+}
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
 /* These glyphs are the LCP element. While they sit at translateY(105%) inside an
    overflow:hidden box they are invisible, so every ms of delay + duration is charged
@@ -367,7 +388,7 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 /* ── about: three beats ────────────────────────────────────── */
 .beat{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;margin-bottom:clamp(60px,9vh,120px)}
 .beat:last-of-type{margin-bottom:0}
-.beat .quote{grid-column:1 / span 5;font-family:var(--f-display);font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;
+.beat .quote{grid-column:1 / span 5;font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;
   font-weight:300;font-size:clamp(1.6rem,2.6vw,2.35rem);line-height:1.22;letter-spacing:-.022em;color:var(--ink);
   text-indent:-.4em;text-wrap:balance;margin:0}
 .beat:nth-child(even) .quote{grid-column:3 / span 5}
@@ -376,7 +397,7 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .fact{border-top:1px solid var(--hairline);padding-top:.85rem}
 .fact dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
 .fact dd{margin:.5rem 0 0;font-size:.95rem;line-height:var(--lh-body);color:var(--ink-soft)}
-.counter{display:block;font-family:var(--f-display);font-variation-settings:"opsz" 144,"WONK" 1;font-weight:400;
+.counter{display:block;font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:400;
   font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .counter s{text-decoration:none;font-size:.42em;color:var(--ink-faint)}
 
@@ -408,7 +429,7 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .impacts{grid-column:6 / span 7;display:grid;grid-template-columns:auto minmax(0,1fr);
   column-gap:1.4rem;row-gap:clamp(34px,5vh,58px)}
 .impact{display:grid;grid-template-columns:subgrid;grid-column:1 / -1;align-items:baseline}
-.impact b{font-family:var(--f-display);font-variation-settings:"opsz" 36,"SOFT" 0,"WONK" 0;font-weight:600;
+.impact b{font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 0;font-weight:600;
   font-size:var(--t-h3);color:var(--signal);letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap;
   /* right-aligned so the gutter to the text column is constant, not ragged */
   justify-self:end;text-align:right}
@@ -423,9 +444,11 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .proj.flip .panel{grid-column:1 / span 6;order:-1}
 /* eyebrow→heading distance is owned by `.eyebrow + .display` — same everywhere */
 /* project names are h3 (they sit under the section's h2) but keep the h2 display size,
-   so the outline is valid without changing what you see */
-.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025em;font-weight:400;
-  font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1}
+   so the outline is valid without changing what you see.
+   Qualified with h3.display because that rule (0,1,1) outranked a bare .proj-name (0,1,0) and
+   silently won every property here — the names had been rendering at --t-h3 with h3's weight
+   and leading, i.e. this whole block was dead. */
+h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025em;font-weight:400}
 .proj .story{margin-top:1.1rem;font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--ink-soft);max-width:34ch;text-wrap:pretty}
 .blocks{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.8rem;margin-top:2.4rem;
   padding-top:1.7rem;border-top:1px solid var(--hairline)}
@@ -506,7 +529,7 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 /* ── footer ────────────────────────────────────────────────── */
 .foot{border-top:1px solid var(--hairline);padding-block:clamp(80px,12vh,140px) 3rem;position:relative;contain:layout paint}
 .mail{grid-column:1 / -1;justify-self:start;display:inline-block;font-family:var(--f-display);
-  font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;font-weight:300;
+  font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:300;
   font-size:clamp(1.5rem,5.1vw,4.3rem);line-height:1;letter-spacing:-.03em;color:var(--ink);position:relative;
   overflow:hidden;text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
     calc(var(--dx) * 1px) calc(var(--dy) * 1px) 1px rgba(26,26,26,.17)}
