@@ -163,8 +163,9 @@ window.PORTFOLIO = {
   relations: {
     "TypeScript": ["JavaScript", "Node.js", "React", "Next.js", "React Native (Expo)", "Prisma", "Zod", "Jest", "Turborepo"],
     "JavaScript": ["Node.js", "React"],
-    "Python": [],
+    "Python": ["PostgreSQL", "Docker", "LLM integration"],
     "Go": ["Docker", "PostgreSQL"],
+    "C++": ["Data structures & algorithms"],
     "SQL": ["PostgreSQL", "Database indexing"],
     "Node.js": ["Express", "Hono", "PostgreSQL", "Redis", "Docker", "REST API design", "LLM integration"],
     "Express": ["Nginx", "REST API design"],

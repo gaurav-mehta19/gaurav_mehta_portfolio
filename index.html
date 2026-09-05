@@ -627,6 +627,71 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 .stamp.in{opacity:1;transform:none}
 
 
+/* ── the inverted spread ───────────────────────────────────────
+   Nine screens of one ground read as consistent for the first three and flat by the
+   sixth. Work is the section that earns the break: it is the only one whose content is
+   already instruments on panels rather than prose, and a lit instrument belongs on a dark
+   bench. Exactly one inversion — two would be a pattern, and a pattern is not a moment.
+
+   Nothing below restyles a component. Every rule in this file already reads its colour
+   from a token, so re-declaring the tokens on the section flips the whole subtree,
+   diagrams and ledger rows included. The values mirror the light theme's own contrast
+   relationships rather than inverting the hex: ink 17.1:1 against this ground where the
+   light theme runs 16.8:1, body 8.0:1 against 7.3:1 (light-on-dark blooms, so a touch
+   more separation holds the same apparent weight), micro-labels 4.8:1 against 4.6:1.
+   --signal cannot survive the flip — #0369A1 is 1.6:1 here — so it becomes --glow, the
+   sky blue already declared in :root for exactly this kind of use. */
+[data-tone="dark"]{
+  --paper:#1A1815;        /* warm near-black: R>G>B, the same bias the paper has */
+  --paper-sunk:#131210;   /* still *recessed*, so panels sit below the ground as they do in light */
+  --hairline:#2E2B26;
+  --ink:#FCFBF8;          /* 17.1:1 */
+  --ink-soft:#B3ADA3;     /* 8.0:1 — body */
+  --ink-faint:#8A847A;    /* 4.8:1 — micro-labels */
+  --signal:#38BDF8;       /* = --glow */
+  --verdigris:#4FD1C5;
+  --brass:#D9A441;
+  --shadow:var(--sh-x) var(--sh-y) 34px -18px rgba(0,0,0,.55),
+           var(--sh-x) calc(var(--sh-y) / 3) 8px -4px rgba(0,0,0,.34);
+  background:var(--paper);
+  color:var(--ink-soft);
+}
+/* The .lamp layer is at z-index -1, so this section's own background paints over it and
+   the ambient light stops at the boundary. Re-cast it here from the same --lx/--ly the
+   lamp already tracks, so the light keeps moving with the pointer across the seam. */
+[data-tone="dark"]::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60vw 60vh at var(--lx) var(--ly),
+    rgba(56,189,248,.07),transparent 70%);
+}
+[data-tone="dark"] > *{position:relative;z-index:1}
+/* .plink-btn's hover wash is the one hard-coded colour in the section — a 3% tint of the
+   light --signal, invisible on this ground */
+[data-tone="dark"] .plink-btn:hover{background:rgba(56,189,248,.08)}
+
+/* The nav and the spine are fixed: they sit *over* the inverted section rather than
+   inside it, so the token flip above cannot reach them. .on-dark is set by the section
+   spy for exactly the stretch of scroll where they overlap it. */
+.nav-on-dark .nav.settled{background:rgba(26,24,21,.72)}
+.nav-on-dark .nav.settled::after{background:#2E2B26}
+.nav-on-dark .nav .wordmark{color:#FCFBF8}
+.nav-on-dark .nav .wordmark::after{background:#FCFBF8}
+.nav-on-dark .nav ul a{color:#8A847A}
+.nav-on-dark .nav ul a:hover{color:#B3ADA3}
+.nav-on-dark .nav ul a[aria-current]{color:#FCFBF8}
+.nav-on-dark .nav ul a::after{background:#38BDF8}
+.on-dark .spine{background:#2E2B26}
+.on-dark .spine-fill{background:#8A847A}
+.on-dark .tick{background:#2E2B26}
+.on-dark .tick:hover{background:#8A847A}
+.on-dark .tick.on{background:#38BDF8}
+.on-dark .tick .lab{color:#B3ADA3}
+.on-dark .tick.on .lab{color:#FCFBF8}
+.on-dark .topbar{background:#38BDF8}
+/* the nav repaints as you cross the seam, so let it cross rather than snap */
+.nav.settled,.nav .wordmark,.nav ul a,.spine,.spine-fill,.tick,.tick .lab{
+  transition:background var(--d-mid) var(--e-soft),color var(--d-mid) var(--e-soft)}
+
 /* ── stack: layered topology ───────────────────────────────── */
 .strata{grid-column:1 / -1;position:relative;margin-top:2.4rem}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
@@ -718,8 +783,13 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
   .impact{grid-template-columns:1fr}
   .impact b{justify-self:start;text-align:left;margin-bottom:.25rem}
   .impact p{grid-column:1;max-width:none}
-  .cta{flex-direction:column;align-items:flex-start}
-  .btn{width:100%;justify-content:center}
+  /* Three full-width pills stacked put ~150px of solid button in the first fold, which is
+     the most valuable space on the page and was going to chrome. The primary action keeps
+     the width it earns; the two secondary ones share a row and still clear the 44px tap
+     target. */
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .btn{width:auto;justify-content:center;padding-inline:1rem}
+  .btn.primary{grid-column:1 / -1}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -814,7 +884,7 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 </section>
 
 <!-- ══ WORK ══ -->
-<section class="section" id="work" data-label="Work">
+<section class="section" id="work" data-label="Work" data-tone="dark">
   <div class="wrap">
     <div class="c-full rv"><p class="eyebrow">Selected work</p>
       <h2 class="display">Two systems, built end to end.</h2></div>
@@ -1160,9 +1230,15 @@ $$(".counter").forEach(function(el){ counters.observe(el) });
     a.innerHTML = '<span class="lab">' + sec.dataset.label + '</span>';
     spine.appendChild(a); ticks.push(a);
   });
-  /* scrollHeight is a layout read — caching it keeps the scroll handler read-free */
-  var maxScroll = 0, lastPct = -1, settled = null;
-  function remeasure(){ maxScroll = document.documentElement.scrollHeight - innerHeight; }
+  /* scrollHeight and offsetTop are layout reads — caching them keeps the scroll handler
+     read-free. `bounds` feeds the section spy below. */
+  var maxScroll = 0, lastPct = -1, settled = null, bounds = [], activeIdx = -2;
+  function remeasure(){
+    maxScroll = document.documentElement.scrollHeight - innerHeight;
+    bounds = secs.map(function(sec){
+      return { top: sec.offsetTop, bottom: sec.offsetTop + sec.offsetHeight };
+    });
+  }
   function progress(){
     var p = maxScroll > 0 ? Math.min(scrollY/maxScroll, 1) : 0;
     var pct = (p*100).toFixed(1);
@@ -1182,18 +1258,60 @@ $$(".counter").forEach(function(el){ counters.observe(el) });
   remeasure(); progress(); settle();
   scrollJobs.push(progress, settle);
 
-  var active = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(!en.isIntersecting) return;
-      var id = en.target.id;
-      ticks.forEach(function(t, i){ t.classList.toggle("on", secs[i] === en.target) });
-      links.forEach(function(a){
-        if(a.getAttribute("href") === "#" + id) a.setAttribute("aria-current","true");
-        else a.removeAttribute("aria-current");
-      });
+  /* Geometry, not an IntersectionObserver. The observer this replaces watched a 45px band
+     (rootMargin -45%/-50%) and only acted on isIntersecting entries. IO delivers
+     asynchronously, so an ordinary scroll flick crosses the whole band between two
+     deliveries: the entering section never reports, the previous one stays lit, and
+     because non-intersecting entries are ignored there is no recovery path. Walking the
+     page in 200px steps, 13 of 35 positions marked the wrong section — "Approach" stayed
+     lit for 1400px of Experience — and "Stack" often never lit at all.
+     One line tested against cached bounds cannot miss a section, and costs a handful of
+     comparisons on a frame that is already reading scrollY. */
+  var LINE = .475, NAVLINE = 64, lastNavDark = null;
+  function sectionAt(px){
+    for(var n = 0; n < bounds.length; n++){
+      if(px >= bounds[n].top && px < bounds[n].bottom) return n;
+    }
+    return -1;
+  }
+  function isDark(n){ return n >= 0 && secs[n].dataset.tone === "dark"; }
+  function spy(){
+    var i = sectionAt(scrollY + innerHeight * LINE);
+    /* The nav rides the top edge of the viewport and the spine sits at its middle, so they
+       cross the seam into the inverted section at different scroll positions. Driving both
+       from one line turned the nav dark while a whole screen of light content was still
+       behind it. Two lines, one per element. */
+    var navDark = isDark(sectionAt(scrollY + NAVLINE));
+    if(navDark !== lastNavDark){
+      lastNavDark = navDark;
+      document.documentElement.classList.toggle("nav-on-dark", navDark);
+    }
+    if(i === activeIdx) return;          // only touch the DOM when the section actually changes
+    activeIdx = i;
+    ticks.forEach(function(t, n){ t.classList.toggle("on", n === i) });
+    var id = i >= 0 ? secs[i].id : null;
+    links.forEach(function(a){
+      if(id && a.getAttribute("href") === "#" + id) a.setAttribute("aria-current","true");
+      else a.removeAttribute("aria-current");
     });
-  }, {rootMargin:"-45% 0px -50% 0px"});
-  secs.forEach(function(s){ active.observe(s) });
+    /* the inverted section paints over the page ground, but the spine is fixed and sits
+       on top of it — this is what lets it repaint itself for dark */
+    document.documentElement.classList.toggle("on-dark", isDark(i));
+  }
+  spy();
+  scrollJobs.push(spy);
+  /* Bounds go stale whenever anything above them changes height: the webfonts landing
+     (Plex and Fraunces reflow every block), the role logos decoding, a counter's digits
+     widening. Watching the document element catches all of it from one place, and a
+     ResizeObserver delivers after layout, so re-reading offsets here forces no reflow.
+     Nothing this callback writes can resize the document — the spine fill and the top bar
+     are both fixed — so it cannot feed itself. */
+  if(window.ResizeObserver){
+    new ResizeObserver(function(){ remeasure(); progress(); spy(); })
+      .observe(document.documentElement);
+  } else if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ remeasure(); progress(); spy(); });
+  }
 })();
 
 /* ══ MAGNETIC CTAs ═════════════════════════════════════════ */
