@@ -7,7 +7,9 @@ export type CounterBody = { count: number; suffix?: string; after: string };
 export type Fact = { label: string; body: string | CounterBody };
 export type Beat = { quote: string; facts: Fact[] };
 
-export type Impact = { metric: string; body: string };
+/** `metric` is optional: omit it and the row renders as prose only,
+    still aligned to the shared text column. */
+export type Impact = { metric?: string; body: string };
 export type Experience = {
   company: string;
   mark: string;          // two letters for the drawn monogram — fallback when `logo` is absent
@@ -15,6 +17,7 @@ export type Experience = {
   logoInvert?: boolean;  // set for light-on-dark logos so they match the others' visual weight
   role: string;
   period: string;
+  blurb?: string;        // one line of context under the role/period, before the chips
   stack: string[];
   impacts: Impact[];
 };
@@ -33,7 +36,6 @@ export type Project = {
   links: ProjectLink[];
 };
 
-export type Counter = { count: number; prefix?: string; suffix?: string; label: string };
 export type StackLayer = { layer: string; items: string[] };
 
 export type Portfolio = {
@@ -41,7 +43,6 @@ export type Portfolio = {
   role: string;
   location: string;
   email: string;
-  phone: string;
   resume: string;
   availability: string;
   updated: string;
@@ -51,7 +52,6 @@ export type Portfolio = {
   approach: Beat[];
   experience: Experience[];
   projects: Project[];
-  numbers: Counter[];
   stack: StackLayer[];
   relations: Record<string, string[]>;
 };

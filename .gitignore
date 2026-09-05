@@ -2,3 +2,5 @@
 *.pem
 .env*
 .vercel
+.claude/
+node_modules/

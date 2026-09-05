@@ -1,7 +1,25 @@
 /* ═══════════════════════════════════════════════════════════════════
    PORTFOLIO DATA — the only file you need to edit to update content.
-   index.html renders Experience, Work, Numbers, Stack and Contact
-   from this object. Nothing here affects styling.
+
+   Everything below is rendered by the inline script in index.html:
+
+     identity + contact   wordmark, document title, hero kicker
+                          (role · location), both availability
+                          pills, the résumé button, the mailto link,
+                          the footer meta line and the "Updated" stamp
+     headline + lead      the hero. One word wrapped in *asterisks*
+                          takes the accent colour
+     approach             two beats, each a quote plus facts; a fact
+                          whose body is an object animates as a counter
+     experience           the sticky role cards (mark/logo, role, period,
+                          blurb, stack chips) and their impact list —
+                          `metric` is optional, and a row without one
+                          renders as prose in the same text column
+     projects             the Work section, including which animated
+                          diagram a project gets via `visual`
+     stack + relations    the layered pill topology and its hover wires
+
+   Nothing here affects styling.
 
    TypeScript-friendly shape (see data.d.ts for the types).
    ═══════════════════════════════════════════════════════════════════ */
@@ -14,12 +32,13 @@ window.PORTFOLIO = {
   role: "Backend-Focused Software Engineer",
   location: "Gurugram, India",
   email: "mehta.gaurav086@gmail.com",
-  phone: "+91 88907 71782",
-  resume: "https://drive.google.com/file/d/1LB39c7noSA0I_xciXh3kc9XZPN507Vx7/view?usp=sharing",
-  availability: "Open to full-time roles",
-  updated: "2026 · 08 · 02",
+  resume: "/Gaurav_Mehta_Resume.pdf",
+  availability: "Open to backend / platform roles ",
+  updated: "September 2026",
 
-  /* the hero headline — one word wrapped in * gets the accent colour */
+  /* the hero headline — one word wrapped in *asterisks* gets the accent
+     color. The parser tokenizes on /\*[^*]+\*|\S+/, so an accent can span
+     several words and can carry punctuation: *hold on* is one token. */
   headline: "Systems that *hold* when everything retries.",
   lead: "I design APIs and data models, make them fast, and ship them to people who depend on them.",
 
@@ -30,17 +49,17 @@ window.PORTFOLIO = {
     { label: "LeetCode", href: "https://leetcode.com/u/unni19/" }
   ],
 
-  /* ── approach: three beats, each a quote + two facts ─────────── */
+  /* ── approach: two beats, each a quote + two facts ───────────── */
   approach: [
     {
-      quote: "“Correctness first. Then latency. The order is not negotiable.”",
+      quote: "“Correctness first, then latency. In that order.”",
       facts: [
-        { label: "Optimises for", body: "The second attempt. Every write idempotent, every reward grant keyed, every state transition explicit." },
-        { label: "Measures", body: "p95 under real traffic, not p50 on a laptop." }
+        { label: "Optimizes for", body: "The retry. Every write idempotent, every reward grant keyed, every state transition explicit." },
+        { label: "Measures", body: "Before and after, in production: 3 s → under 500 ms, 40% → 85% coverage." }
       ]
     },
     {
-      quote: "“Three teams — and the parts of all three that are still running.”",
+      quote: "“Three teams in twelve months. Each one shipped to real users.”",
       facts: [
         { label: "Tests written", body: { count: 1900, suffix: "", after: "Unit tests across backend and mobile, from a near-zero baseline." } },
         { label: "Coverage", body: { count: 85, suffix: "%", after: "Automated test coverage at Trading Studio, up from 40% when I arrived." } }
@@ -56,12 +75,13 @@ window.PORTFOLIO = {
       logo: "public/alcovia_life_logo.jpeg",
       role: "Software Engineer, Backend and Mobile",
       period: "Jun 2026 — Present",
+      blurb: "Student mentoring app: React Native client, Node.js backend.",
       stack: ["Node.js", "Express", "Prisma", "PostgreSQL", "React Native", "Expo", "Zod", "Jest"],
       impacts: [
-        { metric: "91", body: "Re-architected a Node.js, Express and Prisma backend into a strict layered design, pulling raw database access out of 220 services into 91 typed repositories so a schema change stops breaking unrelated modules at runtime." },
+        { metric: "220 → 91", body: "Re-architected a Node.js, Express and Prisma backend into a strict layered design, pulling raw database access out of 220 services into 91 typed repositories so a schema change stops breaking unrelated modules at runtime." },
         { metric: "0 drift", body: "Made the in-app currency and rewards ledger safe under concurrency — balance check and debit collapsed into one atomic transaction with row-level locking, plus a unique idempotency key per grant. No negative balances, no double credits on retry." },
-        { metric: "54", body: "Traced API-wide slowdowns to connection-pool exhaustion from 54 background cron jobs. Moved them onto a dedicated pool and added guards so a slow job cannot restart before the previous run finishes." },
-        { metric: "110/206", body: "Established one validated API contract across backend and mobile: Zod validation on 110 of 206 mutating endpoints behind a single typed response envelope, consumed through a runtime-parsed client boundary in an app that previously cast unchecked JSON straight into UI." },
+        { metric: "54 → 1", body: "Traced API-wide slowdowns to connection-pool exhaustion from 54 background cron jobs. Moved all 54 onto one dedicated pool with an overlap guard so a slow job cannot restart before the previous run finishes." },
+        { metric: "110", body: "Established one validated API contract across backend and mobile: Zod validation on 110 mutating endpoints so far (of 206, migrating incrementally) behind a single typed response envelope, consumed through a runtime-parsed client boundary in an app that previously cast unchecked JSON straight into UI." },
         { metric: "1,900", body: "Built the testing and type-safety foundation from near-zero — 1,900 unit tests with dependency-mocked repositories, gated in CI behind typecheck, lint and test on every pull request." }
       ]
     },
@@ -72,11 +92,11 @@ window.PORTFOLIO = {
       logoInvert: true,
       role: "Full-Stack Intern",
       period: "Nov 2025 — Dec 2025",
+      blurb: "AI outbound tooling for B2B sales teams.",
       stack: ["TypeScript", "Node.js", "Apify", "LLM APIs", "PostgreSQL"],
       impacts: [
-        { metric: "E2E", body: "Built an AI-driven campaign generation pipeline end to end — LinkedIn data pulled through Apify APIs, normalised, and fed into automated outreach." },
-        { metric: "LLM", body: "Used LLMs to personalise outreach per prospect rather than sending from a template, lifting campaign quality." },
-        { metric: "API", body: "Developed scalable REST APIs for campaign management and personalisation workflows, cutting manual effort across outreach and user lifecycle operations." }
+        { body: "Built the campaign pipeline end to end: LinkedIn profiles pulled through Apify, normalized into Postgres, and turned into per-prospect outreach by an LLM, replacing one shared template." },
+        { body: "Exposed it as REST APIs for campaign management and personalization so the ops team could run campaigns without an engineer." }
       ]
     },
     {
@@ -85,14 +105,16 @@ window.PORTFOLIO = {
       logo: "public/tradingstudio_logo.jpeg",
       role: "Software Engineering Intern",
       period: "Apr 2025 — Aug 2025",
-      stack: ["PostgreSQL", "Node.js", "TypeScript", "Automated testing", "Data pipelines"],
+      blurb: "Analytics platform for retail traders.",
+      stack: ["Go", "Python", "TypeScript", "PostgreSQL", "Next.js", "Automated testing", "Data pipelines"],
       impacts: [
-        { metric: "6×", body: "Optimised PostgreSQL queries and indexing, taking core analytics response times from 3 seconds to under 500ms while improving platform scalability." },
-        { metric: "85%", body: "Built an automated testing framework that raised code coverage from 40% to 85%, cutting production bugs and improving release reliability." },
-        { metric: "60+", body: "Delivered a self-service query platform for non-technical users and 60+ production features, integrating backend services into a unified data pipeline." }
+        { metric: "6×", body: "Optimized PostgreSQL queries and indexes; core analytics responses went from 3 s to under 500 ms." },
+        { metric: "85%", body: "Built the automated testing framework that took coverage from 40% to 85% and cut production regressions." },
+        { metric: "60+", body: "Shipped a self-service query platform for non-technical users and 60+ production features across the data pipeline." }
       ]
     }
   ],
+
 
   /* ── work: `visual` picks the animated diagram — "dag" | "ledger" ── */
   projects: [
@@ -100,7 +122,7 @@ window.PORTFOLIO = {
       name: "NextFlow",
       kind: "Execution engine",
       visual: "dag",
-      story: "A canvas where an LLM workflow becomes a graph — and the graph executes itself.",
+      story: "A Galaxy.ai-style workflow canvas, rebuilt around an executor where the graph runs itself.",
       problem: "Layer-by-layer runners stall every branch behind the slowest node, and a fan-out that re-joins runs the shared work twice.",
       approach: "Recursive execution on Trigger.dev where each node blocks only on its direct upstreams, with idempotency keys scoped per node.",
       architecture: "React Flow canvas → DAG compiler → Trigger.dev v4 tasks → a single SSE channel per workflow. Checkpointed waits, so delayed nodes consume zero compute.",
@@ -108,7 +130,7 @@ window.PORTFOLIO = {
       tech: ["Next.js 14", "TypeScript", "Trigger.dev v4", "React Flow", "PostgreSQL", "Prisma", "Clerk"],
       links: [
         { label: "Source", href: "https://github.com/gaurav-mehta19/nextflow", icon: "github" },
-        { label: "Live",   href: "https://nextflow-topaz-xi.vercel.app",       icon: "live" }
+        { label: "Live (sign-in required)", href: "https://nextflow-topaz-xi.vercel.app", icon: "live" }
       ]
     },
     {
@@ -116,7 +138,7 @@ window.PORTFOLIO = {
       kind: "Payments",
       visual: "ledger",
       story: "Money moves once, however many times the provider asks.",
-      problem: "Providers retry webhooks. Retries double-credit accounts, and floating-point balances drift a paisa at a time.",
+      problem: "Providers retry webhooks. Retries double-credit accounts, and floating-point balances drift a fraction of a rupee at a time.",
       approach: "HMAC signature verification behind an idempotency check, a transaction state machine that refuses invalid transitions, money stored as integers.",
       architecture: "Route → service → repository → adapter, in a Turborepo monorepo with GitHub Actions and Docker on every push.",
       impact: "A duplicate transaction cannot be written, balances reconcile exactly, and business logic stays testable without a database.",
@@ -126,13 +148,6 @@ window.PORTFOLIO = {
         { label: "Live",   href: "https://instant-pay-user-app.vercel.app",        icon: "live" }
       ]
     }
-  ],
-
-  /* ── numbers: counters. `prefix`/`suffix` render smaller. ────── */
-  numbers: [
-    { count: 1900, suffix: "",   label: "Unit tests, from near-zero" },
-    { count: 91,   suffix: "",   label: "Typed repositories extracted" },
-    { count: 500,  prefix: "<", suffix: "ms", label: "Analytics queries, from 3s" }
   ],
 
   /* ── stack: layer order = the path a request travels ─────────── */

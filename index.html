@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<!-- Every JS-hidden state below is scoped to .js, so if this script never runs
+     (blocked, errored, disabled) the page degrades to fully visible static HTML. -->
+<script>document.documentElement.classList.add("js")</script>
 <title>Gaurav Mehta — Backend-Focused Software Engineer</title>
-<meta name="description" content="Backend-focused software engineer. Execution engines, payment infrastructure, and AI pipelines in TypeScript, Node.js and PostgreSQL." />
+<meta name="description" content="Gaurav Mehta, backend-focused software engineer in Gurugram, India. Execution engines, payment infrastructure and AI pipelines in TypeScript, Node.js and PostgreSQL. Open to full-time roles." />
 <meta name="theme-color" content="#FCFBF8" />
 <link rel="canonical" href="https://www.gauravmehta.online/" />
 <meta name="author" content="Gaurav Mehta" />
 <meta name="creator" content="Gaurav Mehta" />
 <meta name="publisher" content="Gaurav Mehta" />
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-<meta name="keywords" content="Gaurav Mehta, Software Engineer, Backend Engineer, Backend Developer, Full-Stack Engineer, TypeScript, Node.js, PostgreSQL, React Native, Distributed Systems, Payment Infrastructure, API Design, Portfolio, Gurugram, India" />
 
 <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
 <link rel="alternate icon" href="public/favicon-32.png" sizes="32x32" type="image/png" />
@@ -23,16 +25,16 @@
 <meta property="og:site_name" content="Gaurav Mehta" />
 <meta property="og:url" content="https://www.gauravmehta.online/" />
 <meta property="og:title" content="Gaurav Mehta — Backend-Focused Software Engineer" />
-<meta property="og:description" content="Backend-focused software engineer. Execution engines, payment infrastructure, and AI pipelines in TypeScript, Node.js and PostgreSQL." />
+<meta property="og:description" content="Gaurav Mehta, backend-focused software engineer in Gurugram, India. Execution engines, payment infrastructure and AI pipelines in TypeScript, Node.js and PostgreSQL. Open to full-time roles." />
 <meta property="og:image" content="https://www.gauravmehta.online/public/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="669" />
-<meta property="og:image:alt" content="Gaurav Mehta — portfolio" />
+<meta property="og:image:alt" content="Gaurav Mehta, backend-focused software engineer, Gurugram" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@gauravmehta043" />
 <meta name="twitter:creator" content="@gauravmehta043" />
 <meta name="twitter:title" content="Gaurav Mehta — Backend-Focused Software Engineer" />
-<meta name="twitter:description" content="Backend-focused software engineer. Execution engines, payment infrastructure, and AI pipelines in TypeScript, Node.js and PostgreSQL." />
+<meta name="twitter:description" content="Gaurav Mehta, backend-focused software engineer in Gurugram, India. Execution engines, payment infrastructure and AI pipelines in TypeScript, Node.js and PostgreSQL. Open to full-time roles." />
 <meta name="twitter:image" content="https://www.gauravmehta.online/public/og-image.jpg" />
 
 <!-- Person entity: what lets a search engine connect the name to the profession -->
@@ -48,7 +50,7 @@
       "image": "https://www.gauravmehta.online/public/og-image.jpg",
       "jobTitle": "Backend-Focused Software Engineer",
       "description": "Backend-focused software engineer building execution engines, payment infrastructure and AI pipelines in TypeScript, Node.js and PostgreSQL.",
-      "email": "mailto:mehta.gaurav086@gmail.com",
+      "email": "mehta.gaurav086@gmail.com",
       "address": { "@type": "PostalAddress", "addressLocality": "Gurugram", "addressCountry": "IN" },
       "worksFor": { "@type": "Organization", "name": "Alcovia" },
       "alumniOf": { "@type": "CollegeOrUniversity", "name": "JSS Academy of Technical Education, Noida" },
@@ -74,7 +76,11 @@
     },
     {
       "@type": "ProfilePage",
+      "@id": "https://www.gauravmehta.online/#page",
       "url": "https://www.gauravmehta.online/",
+      "isPartOf": { "@id": "https://www.gauravmehta.online/#site" },
+      "dateCreated": "2026-08-02",
+      "dateModified": "2026-09-03",
       "mainEntity": { "@id": "https://www.gauravmehta.online/#gaurav" }
     }
   ]
@@ -91,9 +97,9 @@
 <!-- Non-blocking: the font CSS was the only render-blocking resource and cost ~3s of FCP
      on a throttled connection. Fallback stacks are metric-matched below, so first paint is
      immediate and the swap is near-invisible. -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all';this.onload=null" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" /></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all';this.onload=null" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..500&family=JetBrains+Mono:wght@400&display=swap" /></noscript>
 <style>
 /* Self-hosted Fraunces (latin subset, same file Google serves). Keeps the LCP element's
    font on our own origin so it can be preloaded and cached immutably. */
@@ -105,13 +111,54 @@
   font-display:swap;
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* Measured: Iowan/Georgia set ~24% wider than Fraunces at the same size, so the hero
-   wrapped to an extra line and collapsed when the webfont arrived (CLS 0.16 on mobile).
-   size-adjust matches the advance widths so line counts — and layout — stay put. */
+/* Iowan/Georgia set wider than Fraunces, so an unadjusted fallback wrapped the hero to an
+   extra line and collapsed it when the webfont arrived (CLS 0.16 on mobile). One size-adjust
+   cannot fix both ends of the type scale: Fraunces' opsz axis narrows the display cut as it
+   grows, so the ratio a fallback must match is not constant — the single 80% face was ~3%
+   too narrow for the hero and ~20% too narrow for a 24px .mail. Hence two faces, each
+   calibrated by loading the real page with the woff2 request aborted vs. allowed and
+   diffing line counts, box heights and glyph-run widths:
+
+   "Fraunces Fallback" 98% — everything at --f-display (h2/h3, quotes, counters, .mail,
+     wordmark) and the hero below the size threshold. Measured against the webfont:
+       390×844   h1 4 lines / 4, height +0.00%, hero glyph run +0.99%, quote −0.01%, h2 −5.6%
+       1440×900  h2 1 line / 1, quote +1.6%, .mail +5.7%
+     98% is the minimax point: below it the 35px h2 runs short, above it the 69px .mail runs
+     long, and the two cross here at ~5.7% worst case. The wordmark (−8.8%) and counters
+     (−4.3%) miss by more, but that is a *weight* mismatch — Georgia has no true 600 — which
+     no size-adjust can correct, and neither element reflows anything around it.
+
+   "Fraunces Fallback Hero" 82% — only .hero h1, and only where --t-hero clears ~80px (the
+     two queries under .hero h1). Measured hero glyph run: 1280×800 −0.59% (2 lines / 2),
+     1440×900 +0.28% (3 / 3), 1920×1080 +0.54% (3 / 3); every height delta 0.00%. The line
+     count survives 80–88% and breaks at 90%, where 1280×800 wraps to a third line. */
 @font-face{
   font-family:"Fraunces Fallback";
   src:local("Iowan Old Style"),local("Georgia"),local("Times New Roman"),local("Times");
-  size-adjust:80%;
+  size-adjust:98%;
+  font-weight:100 900;
+}
+@font-face{
+  font-family:"Fraunces Fallback Hero";
+  src:local("Iowan Old Style"),local("Georgia"),local("Times New Roman"),local("Times");
+  size-adjust:82%;
+  font-weight:100 900;
+}
+/* The body face had no metric-matched fallback at all — it swapped unadjusted across every
+   paragraph on the page. Pinned to Helvetica Neue/Arial rather than left to -apple-system:
+   measured against the same prose string, SF Pro sets 9.2% narrower than Plex, while
+   Helvetica Neue is 100.33% and Arial 101.36% — so naming the face makes the ratio knowable
+   instead of "whatever the OS picked". 101% splits those two: worst case 0.67% off, against
+   9.2% for the unnamed system font. The vertical overrides are Plex's own hhea metrics
+   (ascent 102.5%, descent 27.5%) divided by that 1.01, so the first baseline lands in the
+   same place and the swap moves nothing. */
+@font-face{
+  font-family:"IBM Plex Sans Fallback";
+  src:local("Helvetica Neue"),local("Arial"),local("Liberation Sans");
+  size-adjust:101%;
+  ascent-override:101.49%;
+  descent-override:27.23%;
+  line-gap-override:0%;
   font-weight:100 900;
 }
 /* ══════════════════════════════════════════════════════════════
@@ -122,8 +169,9 @@
   --paper-sunk:#F2EFE9;
   --hairline:#E8E6E3;
   --ink:#1A1A1A;       /* softer than true black; 15.9:1 on paper */
-  --ink-soft:#6B6B6B;  /* body — 5.1:1 on paper */
-  --ink-faint:#8A8A8A; /* micro-labels — 3.3:1 on paper */
+  --ink-soft:#545454;  /* body — 6.9:1 on paper (was #6B6B6B, 5.1:1: too light for a
+                          full paragraph once `antialiased` was thinning it) */
+  --ink-faint:#737373; /* micro-labels — 4.6:1 on paper */
   --signal:#0369A1;
   --verdigris:#0F766E;
   --brass:#A16207;
@@ -136,15 +184,17 @@
   --lamp-scale:.6;
 
   --f-display:Fraunces,"Fraunces Fallback",Georgia,serif;
-  --f-ui:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  /* only .hero h1 uses this, and only above ~80px — see the two queries under .hero h1 */
+  --f-display-hero:Fraunces,"Fraunces Fallback Hero",Georgia,serif;
+  --f-ui:"IBM Plex Sans","IBM Plex Sans Fallback",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 
   /* height-aware: the hero must clear the fold on short laptops, not just wide ones */
   --t-hero:clamp(2.9rem,min(8.4vw,12.4vh),7.4rem);
   --t-h2:clamp(2.2rem,4.5vw,3.75rem);
   --t-h3:clamp(1.35rem,2vw,1.75rem);
-  --t-lead:clamp(1.1rem,1.5vw,1.3rem);
-  --t-body:1rem;
+  --t-lead:clamp(1.15rem,1.6vw,1.35rem);
+  --t-body:clamp(1.0625rem,1rem + .3vw,1.15rem);
   --t-micro:.75rem;
 
   /* one leading for prose, one for lead-ins — six ad-hoc values collapsed to two */
@@ -172,6 +222,10 @@
 
   --shadow:var(--sh-x) var(--sh-y) 32px -18px rgba(26,26,26,.20),
            var(--sh-x) calc(var(--sh-y) / 3) 6px -4px rgba(26,26,26,.06);
+
+  /* the palette is a committed light one — say so, so form controls and scrollbars
+     don't get painted dark by a UA that would otherwise guess */
+  color-scheme:light;
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -179,8 +233,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;background:var(--paper);color:var(--ink-soft);
   font-family:var(--f-ui);font-size:var(--t-body);line-height:var(--lh-body);font-weight:400;
-  font-feature-settings:"ss01","cv05";
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  /* No font-feature-settings: the two this carried ("ss01","cv05") are Inter's, and the
+     served Plex ships neither — its whole GSUB list is ccmp, dnom, frac, liga, numr. `liga`
+     is on by default. No -webkit-font-smoothing either: `antialiased` thins strokes on a
+     light ground, which is the wrong direction for grey prose on paper. */
   overflow-x:hidden;
 }
 img,svg{display:block;max-width:100%}
@@ -220,6 +276,8 @@ p{margin:0}
 .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter);
   display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,28px)}
 .section{padding-block:var(--rhythm);contain:layout paint;position:relative}
+/* the nav is fixed, so an anchor jump would otherwise put the heading behind it */
+section[id],footer[id]{scroll-margin-top:clamp(84px,12vh,108px)}
 .c-left{grid-column:1 / span 7}
 .c-right{grid-column:6 / span 7}
 .c-full{grid-column:1 / -1}
@@ -262,7 +320,7 @@ p{margin:0}
   transform:scaleX(0);transform-origin:left;transition:transform var(--d-base) var(--e-out);opacity:.45}
 .wordmark:hover::after{transform:scaleX(1)}
 .nav ul{display:flex;list-style:none;margin:0;padding:0;gap:clamp(22px,2.6vw,42px)}
-.nav ul a{position:relative;display:block;padding-block:4px;font-size:.82rem;font-weight:400;letter-spacing:.008em;
+.nav ul a{position:relative;display:block;padding-block:4px;font-size:.92rem;font-weight:400;letter-spacing:.008em;
   color:var(--ink-faint);transition:color var(--d-base) var(--e-soft)}
 .nav ul a:hover{color:var(--ink-soft)}
 .nav ul a[aria-current]{color:var(--ink)}
@@ -277,7 +335,7 @@ p{margin:0}
 @media(max-width:700px){
   .nav-inner{flex-direction:column;align-items:stretch;gap:9px;padding-block:13px}
   .nav ul{gap:clamp(12px,3.4vw,22px);width:100%;justify-content:space-between}
-  .nav ul a{font-size:.75rem;letter-spacing:.008em}
+  .nav ul a{font-size:.82rem;letter-spacing:.008em}
 }
 
 /* ── specular sheen on glass ───────────────────────────────── */
@@ -312,6 +370,19 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .lead{font-size:var(--t-lead);line-height:var(--lh-lead);color:var(--ink-soft);max-width:48ch;text-wrap:pretty}
 .body{font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-soft);max-width:62ch;text-wrap:pretty}
 .mono{font-family:var(--f-mono);font-size:var(--t-micro);letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
+
+/* U+2192 appears in three content strings but exists in none of this page's webfonts:
+   Fraunces has no arrow at any weight (the full upstream variable font is 698 glyphs and
+   not one is an arrow) and the JetBrains Mono latin subset carries none either. So the
+   character was resolving to whatever sans the OS picked — "220 → 91" set its numerals in
+   Fraunces and its arrow in something else. Drawn instead, in the same inline-SVG idiom as
+   ICON: currentColor and em sizing mean one rule serves the 28px blue metric and 17px
+   prose alike. Overrides img,svg{display:block} on class specificity. */
+.to{display:inline-block;width:.82em;height:.82em;vertical-align:-.14em;margin:0 .06em;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* the metric is Fraunces 600 — a 1.8 stem reads thin beside those numerals, and lining
+   figures sit higher than lowercase, so both values shift for that one context */
+.impact b .to{stroke-width:2.4;vertical-align:-.05em}
 /* one rule owns eyebrow→heading distance, instead of three inline margin-tops */
 .eyebrow + .display{margin-top:1.2rem}
 /* and one owns the heading-block→content distance */
@@ -319,18 +390,29 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .num{font-variant-numeric:tabular-nums}
 .sig-word{color:var(--signal)}
 
-/* ── reveal ────────────────────────────────────────────────── */
-.rv{opacity:0;transform:translateY(12px);
-  transition:opacity var(--d-mid) var(--e-out),transform var(--d-mid) var(--e-out);
+/* ── reveal ────────────────────────────────────────────────────
+   Hidden only under .js. The class is set by an inline script in <head>, so a page whose
+   JS never runs keeps every revealed block visible instead of rendering blank. Same
+   pattern for .boot, .scroll-cue, the hero word-clip and the signature stroke. */
+.rv{transition:opacity var(--d-mid) var(--e-out),transform var(--d-mid) var(--e-out);
   transition-delay:var(--stagger,0ms)}
-.rv.seen{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(12px)}
+.js .rv.seen{opacity:1;transform:none}
 
 /* ── hero ──────────────────────────────────────────────────── */
 .hero{min-height:100svh;display:flex;align-items:center;
   padding-block:clamp(92px,12.5vh,150px) clamp(40px,6vh,84px)}
 .hero .wrap{align-content:center}
 .hero-copy{grid-column:1 / span 9}
-.boot{opacity:0;animation:boot-in var(--d-enter) var(--e-out) forwards}
+.js .boot{opacity:0;animation:boot-in var(--d-enter) var(--e-out) forwards}
+/* role · location · degree, above the headline — reuses .eyebrow wholesale */
+.hero-kicker{margin-bottom:1rem}
+@media(max-width:700px){
+  /* it fits one line on a laptop; on a phone it is three, and .26em tracking is what makes
+     it three. This line is dense metadata, not an editorial label — take the chrome voice
+     and the fold back. */
+  .hero-kicker{letter-spacing:var(--ls-chrome)}
+}
 @keyframes boot-in{to{opacity:1;transform:none}}
 .hero h1{font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:300;
   font-size:var(--t-hero);line-height:.92;letter-spacing:-.035em;margin:clamp(.7rem,1.7vh,1.6rem) 0 0;color:var(--ink);text-wrap:balance}
@@ -342,16 +424,23 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
    resolution than it has, and renders "cvcrything rctrics". That is exactly this query: 1x, and
    wide and tall enough that min(8.4vw,12.4vh) clears 80px. Cap it to the finest cut 1x can draw. */
 @media (max-resolution:1.9dppx) and (min-width:952px) and (min-height:645px){
-  .hero h1{font-variation-settings:"opsz" 80,"WONK" 1}
+  .hero h1{font-variation-settings:"opsz" 80,"WONK" 1;font-family:var(--f-display-hero)}
+}
+/* Same size threshold, every pixel density: above ~80px the display cut has narrowed enough
+   that the text-calibrated fallback overshoots the line count. 2x screens skip the opsz cap
+   above (they have the resolution for opsz 112) but still need the wider-set hero face. */
+@media (min-width:952px) and (min-height:645px){
+  .hero h1{font-family:var(--f-display-hero)}
 }
 .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
 /* These glyphs are the LCP element. While they sit at translateY(105%) inside an
    overflow:hidden box they are invisible, so every ms of delay + duration is charged
    straight to LCP. Kept the rise, cut the window it stays hidden. */
-.hero h1 .w>span{display:inline-block;transform:translateY(105%);
-  animation:clip-up 300ms var(--e-out) forwards;animation-delay:var(--wd,0ms);
+.hero h1 .w>span{display:inline-block;
   text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
               calc(var(--dx) * 1px) calc(var(--dy) * 1px) 1px rgba(26,26,26,.17)}
+.js .hero h1 .w>span{transform:translateY(105%);
+  animation:clip-up 300ms var(--e-out) forwards;animation-delay:var(--wd,0ms)}
 @keyframes clip-up{to{transform:none}}
 .hero .lead{margin-top:clamp(.95rem,2.3vh,2rem)}
 .pill{display:inline-flex;align-items:center;gap:.6rem;margin-top:clamp(.85rem,2.1vh,1.9rem);padding:.44rem 1rem .44rem .8rem;
@@ -380,7 +469,9 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .scroll-cue{position:absolute;left:var(--gutter);bottom:2.4rem;display:flex;align-items:center;gap:.7rem;
   font-family:var(--f-mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);
-  opacity:0;animation:boot-in var(--d-mid) var(--e-out) 1400ms forwards}
+  /* decorative and aria-hidden — it must never eat a tap meant for the CTA above it */
+  pointer-events:none}
+.js .scroll-cue{opacity:0;animation:boot-in var(--d-mid) var(--e-out) 1400ms forwards}
 .scroll-cue i{width:1px;height:38px;background:var(--hairline);position:relative;overflow:hidden}
 .scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--signal);animation:cue 3s var(--e-soft) infinite}
 @keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
@@ -396,7 +487,7 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .beat:nth-child(even) .facts{grid-column:9 / span 4}
 .fact{border-top:1px solid var(--hairline);padding-top:.85rem}
 .fact dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
-.fact dd{margin:.5rem 0 0;font-size:.95rem;line-height:var(--lh-body);color:var(--ink-soft)}
+.fact dd{margin:.5rem 0 0;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-soft)}
 .counter{display:block;font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:400;
   font-size:clamp(2.6rem,5vw,4rem);line-height:1;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .counter s{text-decoration:none;font-size:.42em;color:var(--ink-faint)}
@@ -421,19 +512,41 @@ h3.display{font-size:var(--t-h3);line-height:1.2;letter-spacing:-.015em;font-wei
 .mono-mark{transition:transform var(--d-base) var(--e-out)}
 .role-card:hover .mono-mark{transform:scale(1.05)}
 .role-card h3{margin:1.1rem 0 .3rem}
-.role-card .when{font-family:var(--f-mono);font-size:.68rem;letter-spacing:var(--ls-label);text-transform:uppercase;color:var(--ink-faint)}
-.role-card .chips{margin-top:1.1rem;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-faint);line-height:2}
-.role-card .chips span::after{content:" · ";color:var(--hairline)}
+/* was .68rem/--ls-label in --ink-faint: at 10.9px with 0.26em tracking it measured 3.3:1
+   and read as decoration. Bigger, tighter and one step darker — now real supporting text. */
+.role-card .when{font-family:var(--f-mono);font-size:.78rem;letter-spacing:var(--ls-chrome);text-transform:uppercase;color:var(--ink-soft)}
+/* the role wraps freely, the date range never splits, and the "·" is glued to the role by
+   a NBSP so it cannot start a line on its own ("· JUN 2026 — PRESENT") */
+.role-card .when .period{white-space:nowrap}
+.role-card .blurb{margin-top:.6rem;font-size:.95rem;color:var(--ink-soft);max-width:30ch}
+/* flex, not inline text: each chip is its own nowrap item, so a chip never splits mid-word
+   and the "·" — an ::after inside that nowrap item — can never be orphaned onto its own
+   line. row-gap replaces the old line-height:2 hack. */
+.role-card .chips{margin-top:1.1rem;display:flex;flex-wrap:wrap;column-gap:.55rem;row-gap:.2rem;
+  font-family:var(--f-mono);font-size:.78rem;letter-spacing:var(--ls-chrome);color:var(--ink-soft)}
+.role-card .chips span{white-space:nowrap}
+.role-card .chips span::after{content:"·";margin-left:.3em;color:var(--hairline)}
 .role-card .chips span:last-child::after{content:""}
-/* one shared metric track so every body paragraph starts on the same left edge */
-.impacts{grid-column:6 / span 7;display:grid;grid-template-columns:auto minmax(0,1fr);
+/* The metric track is deliberately zero-width, not `auto`. As `auto` it was sized by each
+   role's own widest metric — every role builds its own .impacts grid — so the prose column
+   began at a different x in each one (measured: 488px under Alcovia, 437px under Trading
+   Studio, 395px under Second Brain Labs, which has no metrics and collapsed the track flat).
+   At 0 the prose edge is the same for every role, and the metric, already justify-self:end,
+   hangs its right edge on that edge and overflows left into the gutter the role card leaves.
+   Nothing is reserved, so a role without metrics carries no empty indent — and because the
+   row is still a grid with align-items:baseline, the number keeps sitting on the first
+   line's baseline for free. */
+.impacts{grid-column:6 / span 7;display:grid;grid-template-columns:0 minmax(0,1fr);
   column-gap:1.4rem;row-gap:clamp(34px,5vh,58px)}
 .impact{display:grid;grid-template-columns:subgrid;grid-column:1 / -1;align-items:baseline}
 .impact b{font-family:var(--f-display);font-optical-sizing:auto;font-variation-settings:"WONK" 0;font-weight:600;
   font-size:var(--t-h3);color:var(--signal);letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap;
   /* right-aligned so the gutter to the text column is constant, not ragged */
   justify-self:end;text-align:right}
-.impact p{font-size:.98rem;line-height:var(--lh-body);color:var(--ink-soft);max-width:46ch}
+/* pinned to the text column so a row with no metric still starts on the same left edge
+   as every row that has one — subgrid auto-placement would otherwise slide it into the
+   metric track and break the shared rag. */
+.impact p{grid-column:2;font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-soft);max-width:46ch}
 
 /* ── projects ──────────────────────────────────────────────── */
 .proj{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:center;
@@ -454,9 +567,13 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
   padding-top:1.7rem;border-top:1px solid var(--hairline)}
 .blocks h4{margin:0 0 .5rem;font-family:var(--f-mono);font-size:.64rem;font-weight:400;letter-spacing:var(--ls-label);
   text-transform:uppercase;color:var(--ink-faint)}
-.blocks p{font-size:.92rem;line-height:var(--lh-body);color:var(--ink-soft)}
-.stack-line{margin-top:1.9rem;font-family:var(--f-mono);font-size:.7rem;line-height:2;color:var(--ink-faint)}
-.stack-line span::after{content:"·";margin:0 .5rem;color:var(--hairline)}
+.blocks p{font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-soft)}
+/* same flex treatment as .chips — "React Native (Expo)" stays whole and no separator
+   can start a line. At 390px this is the widest run of text on the page. */
+.stack-line{margin-top:1.9rem;display:flex;flex-wrap:wrap;column-gap:.9rem;row-gap:.2rem;
+  font-family:var(--f-mono);font-size:.7rem;color:var(--ink-faint)}
+.stack-line span{white-space:nowrap}
+.stack-line span::after{content:"·";margin-left:.45em;color:var(--hairline)}
 .stack-line span:last-child::after{content:""}
 .plinks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.9rem}
 .plink-btn{padding:.6rem 1.1rem;font-size:.8rem;letter-spacing:.012em;color:var(--ink);border-color:var(--hairline)}
@@ -475,19 +592,21 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 .panel:hover{translate:0 -4px;border-color:color-mix(in srgb,var(--ink) 12%,var(--hairline))}
 .panel-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;
   border-bottom:1px solid var(--hairline);font-family:var(--f-mono);font-size:.62rem;letter-spacing:var(--ls-chrome);
-  text-transform:uppercase;color:var(--ink-faint)}
+  text-transform:uppercase;color:var(--ink-soft)}
 .panel-body{padding:1.2rem;min-height:300px;display:grid;align-content:center}
 
-/* DAG */
-.dag text{font-family:var(--f-mono);font-size:8.5px;letter-spacing:.06em;fill:var(--ink-faint)}
-.dag .edge{fill:none;stroke:var(--hairline);stroke-width:1.2}
+/* DAG — 8.5px was under the legibility floor for a mono face, and the labels only existed
+   on hover, so on touch the diagram was five unnamed circles. Labels are always on now. */
+.dag text{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;fill:var(--ink-soft)}
+/* --hairline alone all but vanished against .panel-body's paper-sunk fill */
+.dag .edge{fill:none;stroke:color-mix(in srgb,var(--ink-soft) 55%,var(--hairline));stroke-width:1.2}
 .dag .pulse{fill:none;stroke:var(--signal);stroke-width:1.6;stroke-linecap:round;opacity:0}
 .dag .node circle{fill:var(--paper);stroke:var(--ink-faint);stroke-width:1.2;
   transition:stroke var(--d-base) var(--e-soft),fill var(--d-base) var(--e-soft)}
 .dag .node.live circle{stroke:var(--signal);fill:color-mix(in srgb,var(--signal) 10%,var(--paper))}
 .dag .node.done circle{stroke:var(--verdigris);fill:color-mix(in srgb,var(--verdigris) 12%,var(--paper))}
-.dag .node text{opacity:0;transition:opacity var(--d-fast) var(--e-soft)}
-.dag .node:hover text,.dag .node.live text,.dag .node:focus-visible text{opacity:1;fill:var(--ink)}
+.dag .node text{opacity:.75;transition:opacity var(--d-fast) var(--e-soft)}
+.dag .node:hover text,.dag .node.live text{opacity:1;fill:var(--ink)}
 .dag .node{cursor:default}
 
 /* ledger */
@@ -521,7 +640,9 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
   font-family:var(--f-mono);font-size:.72rem;color:var(--ink-soft);white-space:nowrap;cursor:default;
   transition:color var(--d-base) var(--e-soft),border-color var(--d-base) var(--e-soft),
     opacity var(--d-base) var(--e-soft),box-shadow var(--d-base) var(--e-soft),transform var(--d-base) var(--e-out)}
-.tech.dim{opacity:.38;color:var(--ink-faint)}
+/* opacity:.38 dropped every unrelated pill to ~1.9:1 — unreadable, and the whole grid
+   is unrelated to most pills. Recede by removing weight, not by fading the text. */
+.tech.dim{color:var(--ink-soft);border-color:var(--hairline);background:transparent}
 .tech.rel{color:var(--ink);border-color:color-mix(in srgb,var(--signal) 45%,var(--hairline))}
 .tech.hot{color:var(--ink);border-color:var(--signal);box-shadow:var(--shadow);transform:translateY(-2px)}
 
@@ -531,7 +652,9 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 .mail{grid-column:1 / -1;justify-self:start;display:inline-block;font-family:var(--f-display);
   font-optical-sizing:auto;font-variation-settings:"WONK" 1;font-weight:300;
   font-size:clamp(1.5rem,5.1vw,4.3rem);line-height:1;letter-spacing:-.03em;color:var(--ink);position:relative;
-  overflow:hidden;text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
+  /* overflow:hidden is load-bearing (it clips the sheen) but at line-height:1 it also clipped
+     the descender of the "g" — the padding gives the glyph its box back */
+  padding-block:.35rem;overflow:hidden;text-shadow:calc(var(--dx) * -1px) calc(var(--dy) * -1px) 0 rgba(255,255,255,.95),
     calc(var(--dx) * 1px) calc(var(--dy) * 1px) 1px rgba(26,26,26,.17)}
 .mail::after{content:"";position:absolute;inset:0;transform:translateX(-105%);
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);
@@ -542,20 +665,27 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 .flinks{display:flex;gap:1.6rem}
 /* short labels like "X" were only 9px wide — below the 24px minimum tap target */
 .flinks a{font-size:.9rem;color:var(--ink);position:relative;padding-bottom:2px;
-  display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px}
+  display:inline-flex;align-items:center;justify-content:center;min-width:24px;
+  min-height:44px;padding-inline:.35rem}
 .flinks a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--signal);
   transform:scaleX(0);transform-origin:left;transition:transform var(--d-base) var(--e-out)}
 .flinks a:hover{color:var(--signal)}
 .flinks a:hover::after{transform:scaleX(1)}
 .sign path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--e-out)}
-.sign.seen path{stroke-dashoffset:0}
+  transition:stroke-dashoffset 2.4s var(--e-out)}
+/* --len is measured in JS, so the hidden state only makes sense once JS has run */
+.js .sign path{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js .sign.seen path{stroke-dashoffset:0}
 
 /* ── responsive ────────────────────────────────────────────── */
 @media(max-width:1024px){
   .hero-copy{grid-column:1 / span 10}
   .proj .copy,.proj.flip .copy{grid-column:1 / span 6}
   .proj .panel,.proj.flip .panel{grid-column:7 / span 6}
+  /* the base .proj.flip rule keeps order:-1, which placed the panel in columns 7–12 first
+     and pushed the copy onto a second row. Both sides are explicitly columned here, so the
+     reorder has nothing left to do. */
+  .proj.flip .panel{order:0}
   .beat .quote,.beat:nth-child(even) .quote{grid-column:1 / span 6}
   .beat .facts,.beat:nth-child(even) .facts{grid-column:8 / span 5;margin-top:60px}
   .role-card{grid-column:1 / span 4}
@@ -576,8 +706,18 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
   .tech{font-size:.68rem;padding:.4rem .7rem}
   .scroll-cue{display:none}
 }
+@media(max-height:520px){
+  /* landscape phone: the cue would sit on top of the CTAs and the spine on the copy */
+  .scroll-cue,.spine{display:none}
+}
+@media(max-width:360px){.mail{font-size:1.3rem}}
 @media(max-width:480px){
   :root{--t-hero:3.4rem}
+  /* a wide metric ("220 → 91") left the prose in a ~24ch column; stack it above instead */
+  .impacts{grid-template-columns:1fr;row-gap:clamp(28px,4.5vh,44px)}
+  .impact{grid-template-columns:1fr}
+  .impact b{justify-self:start;text-align:left;margin-bottom:.25rem}
+  .impact p{grid-column:1;max-width:none}
   .cta{flex-direction:column;align-items:flex-start}
   .btn{width:100%;justify-content:center}
 }
@@ -585,11 +725,23 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important}
-  .rv{opacity:1;transform:none;filter:none}
-  .hero h1 .w>span{transform:none}
+  /* these mirror the .js-scoped hidden states above and must match their specificity,
+     or the hidden state wins and the page stays blank for reduced-motion users */
+  .js .rv{opacity:1;transform:none;filter:none}
+  .js .hero h1 .w>span{transform:none}
   .lamp{transform:none;--lx:30%;--ly:30%}
   .spine{transform:scaleY(1)}
-  .boot,.scroll-cue{opacity:1}
+  .js .boot,.js .scroll-cue{opacity:1}
+  .js .sign path{stroke-dashoffset:0}
+}
+/* ── print ─────────────────────────────────────────────────────
+   Ambient layers waste toner, and every animation-hidden state has to be forced back on:
+   print takes no screenshot of the animated end state, it renders the initial one. */
+@media print{
+  .bg,.grid,.lamp,.grain,.spine,.topbar,.nav,.scroll-cue{display:none!important}
+  .rv,.boot,.lrow,.stamp,.hero h1 .w>span{opacity:1!important;transform:none!important}
+  .sign path{stroke-dashoffset:0!important}
+  .section,.foot{contain:none;page-break-inside:avoid}
 }
 </style>
 </head>
@@ -624,14 +776,19 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 <section class="hero" id="top" data-label="Intro">
   <div class="wrap">
     <div class="hero-copy">
-      <h1 id="heroTitle"></h1>
-      <p class="lead boot" id="heroLead" style="animation-delay:900ms"></p>
-      <p class="pill boot avail" style="animation-delay:900ms"><i></i> <span></span></p>
+      <!-- Everything above the fold is written here, not built by JS. data.js re-renders it
+           on load with the same strings, so the two can never drift; if the script never
+           runs, the hero, the availability line, the mail link and the résumé link all
+           still work. -->
+      <p class="eyebrow boot hero-kicker" id="heroKicker">Backend-Focused Software Engineer · Gurugram, India</p>
+      <h1 id="heroTitle">Systems that <span class="sig-word">hold</span> when everything retries.</h1>
+      <p class="lead boot" id="heroLead" style="animation-delay:900ms">I design APIs and data models, make them fast, and ship them to people who depend on them.</p>
+      <p class="pill boot avail" style="animation-delay:900ms"><i></i> <span>Open to backend / platform roles · Gurugram, Bengaluru or remote</span></p>
       <div class="cta boot" style="animation-delay:1000ms">
         <a class="btn primary mag" href="#work">See the work
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         <a class="btn ghost mag" href="#contact">Get in touch</a>
-        <a class="btn ghost mag" id="resumeBtn" href="#" target="_blank" rel="noopener">Resume
+        <a class="btn ghost mag" id="resumeBtn" href="/Gaurav_Mehta_Resume.pdf" target="_blank" rel="noopener">Resume
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></a>
       </div>
     </div>
@@ -651,7 +808,7 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 <section class="section" id="experience" data-label="Experience">
   <div class="wrap">
     <div class="c-full rv"><p class="eyebrow">Experience</p>
-      <h2 class="display">Three teams. All shipping.</h2></div>
+      <h2 class="display">Where the numbers come from.</h2></div>
   </div>
   <div class="wrap section-body" id="xp"></div>
 </section>
@@ -682,10 +839,10 @@ h3.display.proj-name{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.025
 <footer class="foot" id="contact" data-label="Contact">
   <div class="wrap">
     <p class="eyebrow rv c-full" style="margin-bottom:1.6rem">Get in touch</p>
-    <a class="mail" id="mailLink" href="#">…</a>
+    <a class="mail" id="mailLink" href="mailto:mehta.gaurav086@gmail.com">mehta.gaurav086@gmail.com</a>
     <div class="foot-row">
       <div>
-        <p class="pill avail" style="margin-top:0"><i></i> <span></span></p>
+        <p class="pill avail" style="margin-top:0"><i></i> <span>Open to backend / platform roles · Gurugram, Bengaluru or remote</span></p>
         <p class="mono" id="footMeta" style="margin-top:1.1rem"></p>
       </div>
       <svg class="sign" id="sign" viewBox="0 0 220 76" width="150" height="52" aria-label="Signature">
@@ -715,22 +872,35 @@ var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySele
 var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }) };
 
+/* Same escaping, then the drawn arrow swapped in for U+2192 (see `.to`). Order matters:
+   esc() runs first, so the only markup that survives is the span we inject ourselves.
+   aria-label reads "220 to 91" rather than "220 right-arrow 91". */
+var ARROW = '<svg class="to" viewBox="0 0 24 24" role="img" aria-label="to">' +
+            '<path d="M4 12h15M13.5 6.5 19.5 12l-6 5.5"/></svg>';
+var arw = function(t){ return esc(t).replace(/\u2192/g, ARROW) };
+
 var ICON = {
   github:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 8.4 22.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.4.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>',
   live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
 };
 
-/* identity, contact, résumé */
+/* identity, contact, résumé — every target already carries this content in the HTML.
+   These writes are idempotent: they re-state what is there so data.js stays the one
+   place to edit, without the page depending on them to have any content at all. */
 (function(){
   var w = $("#wordmark"); if(w && D.name) w.textContent = D.name;
+  var k = $("#heroKicker");
+  if(k && D.role) k.textContent = D.role + " · " + D.location;
   $$(".avail span").forEach(function(el){ el.textContent = D.availability || "" });
   var r = $("#resumeBtn"); if(r && D.resume) r.href = D.resume;
   var m = $("#mailLink"); if(m && D.email){ m.href = "mailto:" + D.email; m.textContent = D.email; }
-  var fm = $("#footMeta"); if(fm) fm.textContent = [D.location, D.phone].filter(Boolean).join(" · ");
-  var fs = $("#footStamp"); if(fs && D.updated) fs.textContent = "Last updated " + D.updated;
+  var fm = $("#footMeta"); if(fm) fm.textContent = [D.location].filter(Boolean).join(" · ");
+  var fs = $("#footStamp"); if(fs && D.updated) fs.textContent = "Updated " + D.updated;
   var fl = $("#flinks");
+  /* rel="me": these are the same person as the page's Person entity, which is what
+     verifies the profile links both ways. */
   if(fl && D.socials) fl.innerHTML = D.socials.map(function(s){
-    return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>';
+    return '<a href="' + esc(s.href) + '" target="_blank" rel="me noopener">' + esc(s.label) + '</a>';
   }).join("");
   if(D.name) document.title = D.name + " — " + (D.role || "");
 })();
@@ -738,35 +908,45 @@ var ICON = {
 /* experience */
 (function(){
   var host = $("#xp"); if(!host || !D.experience) return;
-  host.innerHTML = D.experience.map(function(x){
+  var roles = D.experience.map(function(x){
     return '<article class="role-row">' +
       '<div class="role-card">' +
         '<div class="mono-mark' + (x.logo ? ' has-logo' : '') + (x.logoInvert ? ' invert' : '') + '" aria-hidden="true">' +
           (x.logo ? '<img src="' + esc(x.logo) + '" alt="" loading="lazy" decoding="async" width="52" height="52">'
                   : esc(x.mark)) + '</div>' +
         '<h3 class="display">' + esc(x.company) + '</h3>' +
-        '<p class="when">' + esc(x.role) + ' · ' + esc(x.period) + '</p>' +
+        '<p class="when">' + esc(x.role) + '\u00a0· <span class="period">' + esc(x.period) + '</span></p>' +
+        (x.blurb ? '<p class="blurb">' + esc(x.blurb) + '</p>' : '') +
         '<p class="chips">' + (x.stack||[]).map(function(t){ return '<span>' + esc(t) + '</span>' }).join("") + '</p>' +
       '</div>' +
       '<div class="impacts">' + (x.impacts||[]).map(function(i){
-        return '<div class="impact rv"><b>' + esc(i.metric) + '</b><p>' + esc(i.body) + '</p></div>';
+        /* no metric → no <b> at all. An empty one would still occupy the metric track and
+           leave a ragged gap; .impact p is pinned to column 2 so the prose stays aligned. */
+        return '<div class="impact rv' + (i.metric ? '' : ' no-metric') + '">' +
+          (i.metric ? '<b>' + arw(i.metric) + '</b>' : '') +
+          '<p>' + arw(i.body) + '</p></div>';
       }).join("") + '</div></article>';
   }).join("");
+  host.innerHTML = roles;
 })();
 
 /* work */
 (function(){
   var host = $("#work-list"); if(!host || !D.projects) return;
-  var DAG = '<svg class="dag" id="dag" viewBox="0 0 380 250" role="img" aria-label="Execution graph: ingest and parse, then embed and classify in parallel, merging before persist and notify.">' +
+  /* The real NextFlow demo graph: a diamond over Gemini, which is the case the executor
+     exists for — both branches run at once, and the join must not re-run shared work.
+     The whole <svg> is role="img" with one label, so the nodes are decorative to AT. */
+  var DAG = '<svg class="dag" id="dag" viewBox="0 0 380 250" role="img" aria-label="Execution graph: request inputs, then crop, then two Gemini nodes in parallel, joined at the response.">' +
     '<g id="dagEdges">' +
-      '<path class="edge" d="M46,125 H94"/><path class="edge" d="M114,125 C140,125 150,72 170,72"/>' +
-      '<path class="edge" d="M114,125 C140,125 150,178 170,178"/><path class="edge" d="M190,72 C212,72 224,125 246,125"/>' +
-      '<path class="edge" d="M190,178 C212,178 224,125 246,125"/><path class="edge" d="M266,125 C288,125 296,80 312,80"/>' +
-      '<path class="edge" d="M266,125 C288,125 296,170 312,170"/>' +
+      '<path class="edge" d="M60,125 H130"/>' +
+      '<path class="edge" d="M150,125 C182,125 188,72 220,72"/>' +
+      '<path class="edge" d="M150,125 C182,125 188,178 220,178"/>' +
+      '<path class="edge" d="M240,72 C272,72 278,125 310,125"/>' +
+      '<path class="edge" d="M240,178 C272,178 278,125 310,125"/>' +
     '</g><g id="dagPulses"></g><g id="dagNodes">' +
-      ['ingest,36,125,150','parse,104,125,150','embed,180,72,55','classify,180,178,203','merge,256,125,150','persist,322,80,63','notify,322,170,195']
+      ['inputs,50,125,150','crop,140,125,150','gemini,230,72,55','gemini,230,178,203','response,320,125,150']
       .map(function(n){ var a = n.split(",");
-        return '<g class="node" tabindex="0" role="img" aria-label="' + a[0] + '"><circle cx="' + a[1] + '" cy="' + a[2] +
+        return '<g class="node" role="img" aria-label="' + a[0] + '"><circle cx="' + a[1] + '" cy="' + a[2] +
                '" r="10"/><text x="' + a[1] + '" y="' + a[3] + '" text-anchor="middle">' + a[0] + '</text></g>'; }).join("") +
     '</g></svg>';
   var LEDGER = '<div class="ledger" id="ledger" role="img" aria-label="A webhook ledger where a duplicate delivery is rejected by an idempotency key check.">' +
@@ -780,8 +960,11 @@ var ICON = {
     var vis = p.visual === "ledger"
       ? {bar:'<span>webhook ledger</span><span>live</span>', body:LEDGER}
       : {bar:'<span>dag_exec · run #142</span><span id="dagState">idle</span>', body:DAG};
+    /* "Source" and "Live" repeat across projects — the accessible name has to say which
+       project, or a link list reads as four identical destinations. */
     var links = (p.links||[]).map(function(l){
-      return '<a class="btn ghost plink-btn" href="' + esc(l.href) + '" target="_blank" rel="noopener">' +
+      return '<a class="btn ghost plink-btn" href="' + esc(l.href) + '" target="_blank" rel="noopener"' +
+             ' aria-label="' + esc(l.label + " — " + p.name) + '">' +
              (ICON[l.icon] || "") + esc(l.label) + '</a>';
     }).join("");
     return '<div class="wrap"><article class="proj' + (i % 2 ? ' flip' : '') + '">' +
@@ -792,7 +975,7 @@ var ICON = {
         '<div class="blocks">' +
           '<div class="rv"><h4>Problem</h4><p>' + esc(p.problem) + '</p></div>' +
           '<div class="rv" style="--stagger:60ms"><h4>Approach</h4><p>' + esc(p.approach) + '</p></div>' +
-          '<div class="rv" style="--stagger:120ms"><h4>Architecture</h4><p>' + esc(p.architecture) + '</p></div>' +
+          '<div class="rv" style="--stagger:120ms"><h4>Architecture</h4><p>' + arw(p.architecture) + '</p></div>' +
           '<div class="rv" style="--stagger:180ms"><h4>Impact</h4><p>' + esc(p.impact) + '</p></div>' +
         '</div>' +
         '<p class="stack-line rv">' + (p.tech||[]).map(function(t){ return '<span>' + esc(t) + '</span>' }).join("") + '</p>' +
@@ -812,7 +995,7 @@ var ICON = {
     return '<article class="beat"><p class="quote rv">' + esc(b.quote) + '</p><dl class="facts">' +
       (b.facts||[]).map(function(f, i){
         var body = typeof f.body === "string" ? esc(f.body)
-          : '<span class="counter num" data-count="' + f.body.count + '"' +
+          : '<span class="counter num" data-count="' + esc(f.body.count) + '"' +
             (f.body.suffix ? ' data-suffix="' + esc(f.body.suffix) + '"' : "") + '>0</span>' + esc(f.body.after);
         return '<div class="fact rv" style="--stagger:' + ((i+1)*80) + 'ms"><dt>' + esc(f.label) + '</dt><dd>' + body + '</dd></div>';
       }).join("") + '</dl></article>';
@@ -823,8 +1006,12 @@ var ICON = {
 (function(){
   var h = $("#heroTitle");
   if(h && D.headline){
-    h.innerHTML = D.headline.split(/\s+/).map(function(w, i){
-      var acc = /^\*.*\*$/.test(w);
+    /* Tokenize instead of splitting on whitespace: an accent run is one token even when it
+       spans several words, and a token like "*hold*." keeps its punctuation inside the
+       accent span rather than failing the /^\*.*\*$/ test and losing the colour. */
+    var words = D.headline.match(/\*[^*]+\*|\S+/g) || [];
+    h.innerHTML = words.map(function(w, i){
+      var acc = w.charAt(0) === "*";
       return '<span class="w"><span style="--wd:' + (i*28) + 'ms"' +
         (acc ? ' class="sig-word"' : '') + '>' + esc(w.replace(/\*/g,"")) + '</span></span>';
     }).join(" ");
@@ -934,7 +1121,7 @@ var reveal = new IntersectionObserver(function(entries){
     reveal.unobserve(en.target);
   });
 }, {rootMargin:"0px 0px -12% 0px", threshold:.05});
-$$(".rv,.sign").forEach(function(el, i){
+$$(".rv").forEach(function(el, i){
   if(!el.style.getPropertyValue("--stagger")) el.style.setProperty("--stagger", (i%4)*60 + "ms");
   reveal.observe(el);
 });
@@ -944,8 +1131,11 @@ var counters = new IntersectionObserver(function(entries){
   entries.forEach(function(en){
     if(!en.isIntersecting) return;
     counters.unobserve(en.target);
-    var el = en.target, end = +el.dataset.count, pre = el.dataset.prefix||"", suf = el.dataset.suffix||"";
-    var render = function(v){ el.innerHTML = (pre ? "<s>"+pre+"</s>" : "") + v.toLocaleString() + (suf ? "<s>"+suf+"</s>" : ""); };
+    /* `prefix` was never emitted by the renderer — dead branch, dropped. `suffix` comes
+       from data.js and is interpolated into innerHTML, so it goes through esc() like
+       every other data string. */
+    var el = en.target, end = +el.dataset.count, suf = el.dataset.suffix||"";
+    var render = function(v){ el.innerHTML = v.toLocaleString() + (suf ? "<s>" + esc(suf) + "</s>" : ""); };
     if(RM){ render(end); return; }
     var t0 = 0;
     requestAnimationFrame(function step(ts){
@@ -1066,15 +1256,13 @@ if(!RM){
     var p = e.cloneNode(false); p.setAttribute("class","pulse"); pulseHost.appendChild(p); return p;
   });
   var STEPS = [
-    {live:[0], hold:480, label:"ingest"},
+    {live:[0], hold:480, label:"inputs"},
     {edge:[0], hold:420},
-    {live:[1], hold:520, label:"parse"},
+    {live:[1], hold:520, label:"crop · checkpointed wait"},
     {edge:[1,2], hold:440},
-    {live:[2,3], hold:760, label:"embed + classify"},
+    {live:[2,3], hold:760, label:"gemini × 2 in parallel"},
     {edge:[3,4], hold:440},
-    {live:[4], hold:520, label:"merge · key scoped"},
-    {edge:[5,6], hold:420},
-    {live:[5,6], hold:520, label:"persist + notify"}
+    {live:[4], hold:520, label:"response · key scoped"}
   ];
   function pulse(i, ms){
     var p = pulses[i], L = p.getTotalLength();
@@ -1087,7 +1275,7 @@ if(!RM){
   var visible = false;
   new IntersectionObserver(function(en){ visible = en[0].isIntersecting }, {threshold:.2}).observe(svg);
 
-  if(RM){ nodes.forEach(function(n){ n.classList.add("done") }); state.textContent = "6/7 resolved"; return; }
+  if(RM){ nodes.forEach(function(n){ n.classList.add("done") }); state.textContent = "run complete"; return; }
 
   (async function run(){
     for(;;){
@@ -1135,13 +1323,16 @@ if(!RM){
   LAYERS.forEach(function(L, li){
     var row = document.createElement("div");
     row.className = "layer-row";
-    row.innerHTML = '<p class="lname">' + L.name + '</p>';
+    row.innerHTML = '<p class="lname">' + esc(L.name) + '</p>';
     var pills = document.createElement("div");
     pills.className = "pills";
     L.items.forEach(function(n, i){
       var el = document.createElement("div");
       el.className = "tech"; el.textContent = n;
-      el.setAttribute("role","listitem"); el.tabIndex = 0;
+      /* Not focusable. These are a rendering of the same list a screen reader already
+         reads in order; making each a tab stop added ~40 stops that go nowhere, and the
+         roving arrow-key handler that justified them was a keyboard trap on a static list. */
+      el.setAttribute("role","listitem");
       pills.appendChild(el);
       var rec = {n:n, el:el, l:li, i:i};
       nodes.push(rec); byName[n] = rec;
@@ -1160,7 +1351,20 @@ if(!RM){
     return [r.left - box.left + r.width/2, r.top - box.top + r.height/2];
   }
   function focusOn(rec){
+    /* Hover-only affordance. Below the nav breakpoint the wires are display:none and a tap
+       would leave the grid stuck dimmed with no way to clear it. */
+    if(!matchMedia("(min-width:701px)").matches) return;
     var related = fam[rec.n] || {};
+    /* Nothing to relate to (Python, C++, Expo…) — dimming all forty other pills to say
+       "no connections" is a punishing answer. Just mark the one that is hovered. */
+    if(!Object.keys(related).length){
+      nodes.forEach(function(o){
+        o.el.classList.toggle("hot", o === rec);
+        o.el.classList.remove("rel","dim");
+      });
+      wires.classList.remove("on");
+      return;
+    }
     nodes.forEach(function(o){
       o.el.classList.toggle("hot", o === rec);
       o.el.classList.toggle("rel", !!related[o.n]);
@@ -1182,35 +1386,42 @@ if(!RM){
   }
   nodes.forEach(function(rec){
     rec.el.addEventListener("pointerenter", function(){ focusOn(rec) });
-    rec.el.addEventListener("focus", function(){ focusOn(rec) });
-    rec.el.addEventListener("blur", clear);
-    rec.el.addEventListener("keydown", function(e){
-      var row = nodes.filter(function(o){ return o.l === rec.l }), next = null;
-      if(e.key === "ArrowRight") next = row[rec.i+1] || row[0];
-      else if(e.key === "ArrowLeft") next = row[rec.i-1] || row[row.length-1];
-      else if(e.key === "ArrowDown" || e.key === "ArrowUp"){
-        var nl = (rec.l + (e.key === "ArrowDown" ? 1 : LAYERS.length-1)) % LAYERS.length;
-        var cand = nodes.filter(function(o){ return o.l === nl });
-        next = cand[Math.min(rec.i, cand.length-1)];
-      }
-      if(next){ e.preventDefault(); next.el.focus() }
-    });
   });
   host.addEventListener("pointerleave", clear);
   addEventListener("resize", clear);
 })();
 
-/* ══ signature ═════════════════════════════════════════════ */
+/* ══ signature ═════════════════════════════════════════════
+   Its own observer, not the shared reveal one: that observer's -12% bottom rootMargin is
+   tuned for blocks that should land before you reach them, but the signature sits in the
+   last 80px of the document — on a short viewport the trigger line can never cross it and
+   the stroke never drew. Plain threshold, no negative margin. */
 $$("#sign path").forEach(function(p){ p.style.setProperty("--len", p.getTotalLength()) });
+(function(){
+  var sg = $("#sign"); if(!sg) return;
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      sg.classList.add("seen");
+      so.unobserve(sg);
+    });
+  }, {threshold:.05});
+  so.observe(sg);
+})();
 
 /* ══ anchors ═══════════════════════════════════════════════ */
 $$('a[href^="#"]').forEach(function(a){
   a.addEventListener("click", function(e){
-    var t = document.querySelector(a.getAttribute("href"));
+    /* A bare "#" is a valid href and querySelector("#") throws on it, which would kill
+       every listener registered after this one. Resolve by id instead of by selector, so
+       an id that is not a valid CSS identifier cannot throw either. */
+    var href = a.getAttribute("href");
+    if(!href || href.length < 2) return;
+    var t = document.getElementById(href.slice(1));
     if(!t) return;
     e.preventDefault();
     t.scrollIntoView({behavior: RM ? "auto" : "smooth", block:"start"});
-    history.replaceState(null, "", a.getAttribute("href"));
+    history.replaceState(null, "", href);
   });
 });
 })();
